@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登门槛效应 · HSK5 Bài 31 — Phiếu ôn tập</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root{
+  --plum:#4a2545;
+  --plum-deep:#301a2e;
+  --mauve:#7a4a72;
+  --gold:#c9973e;
+  --gold-deep:#a8762a;
+  --paper:#f6f0ec;
+  --paper2:#ecdfd7;
+  --ink:#2a2028;
+  --ink-soft:#65585f;
+  --white:#fffdf9;
+  --wrong:#b23f33;
+  --ok:#357a4a;
+  --radius:14px;
+  --shadow: 0 4px 18px rgba(48,26,46,0.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(201,151,62,0.14), transparent 40%),
+    radial-gradient(circle at 92% 10%, rgba(74,37,69,0.16), transparent 38%),
+    var(--paper);
+  color:var(--ink);
+  font-family:'Be Vietnam Pro', system-ui, sans-serif;
+  line-height:1.6;
+  padding-bottom:60px;
+}
+.zh{ font-family:'Noto Serif SC', serif; }
+
+/* ===== Hero ===== */
+.hero{ position:relative; overflow:hidden; background: linear-gradient(180deg, var(--plum-deep) 0%, var(--plum) 55%, #663a5f 100%); color:var(--white); padding:40px 20px 48px; text-align:center; border-bottom:6px solid var(--gold); }
+.hero .eyebrow{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:#ecd3a8; font-weight:600; margin-bottom:10px; }
+.hero h1{ font-family:'Noto Serif SC', serif; font-size:clamp(26px,5.4vw,46px); margin:0 0 6px; font-weight:900; letter-spacing:1px; text-shadow:0 3px 10px rgba(0,0,0,0.3); }
+.hero p.sub{ margin:0; font-size:15px; color:#f0e2ec; font-weight:500; }
+
+/* ===== Sticky toolbar ===== */
+.toolbar{ position:sticky; top:0; z-index:50; background:rgba(246,240,236,0.96); backdrop-filter:blur(6px); border-bottom:2px solid var(--gold); padding:10px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; box-shadow:0 2px 10px rgba(48,26,46,0.10); }
+.timer-box{ display:flex; align-items:center; gap:8px; font-weight:700; color:var(--plum-deep); }
+.timer-box .clock-icon{ font-size:18px; }
+#timeDisplay{ font-variant-numeric:tabular-nums; font-size:20px; min-width:64px; }
+.progress-wrap{ flex:1; min-width:150px; }
+.progress-track{ background:var(--paper2); border-radius:20px; height:10px; overflow:hidden; border:1px solid var(--gold); }
+.progress-fill{ height:100%; background:linear-gradient(90deg,var(--mauve),var(--gold)); width:100%; transition:width 1s linear, background 0.4s; }
+.answered-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; }
+.btn{ border:none; cursor:pointer; font-family:inherit; font-weight:700; padding:9px 18px; border-radius:30px; font-size:14px; transition:transform 0.15s, box-shadow 0.15s; }
+.btn:hover{ transform:translateY(-2px); }
+.btn-submit{ background:var(--gold-deep); color:var(--white); box-shadow:0 3px 10px rgba(168,118,42,0.35); }
+.btn-reset{ background:var(--white); color:var(--plum-deep); border:2px solid var(--plum); display:none; }
+
+/* ===== Sections ===== */
+.wrap{ max-width:960px; margin:0 auto; padding:0 18px; }
+.section{ margin-top:46px; }
+.section-title{ display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
+.section-title .num{ font-family:'Noto Serif SC',serif; font-weight:900; font-size:28px; color:var(--gold-deep); }
+.section-title h2{ font-family:'Noto Serif SC',serif; font-size:24px; margin:0; color:var(--plum-deep); }
+.section-title .zh-tag{ font-size:14px; color:var(--ink-soft); font-weight:500; }
+.divider{ height:2px; background:linear-gradient(90deg,var(--gold),transparent); margin:6px 0 20px; border-radius:2px; }
+
+/* ===== Vocab grid ===== */
+.vocab-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+.vcard{ background:var(--white); border-left:5px solid var(--plum); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); transition:transform 0.15s, box-shadow 0.15s; }
+.vcard:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(48,26,46,0.2); }
+.vcard .head{ display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap;}
+.vcard .hanzi{ font-family:'Noto Serif SC',serif; font-size:25px; font-weight:700; color:var(--ink); }
+.vcard .pinyin{ font-style:italic; color:var(--gold-deep); font-weight:600; font-size:13.5px; }
+.vcard .meaning{ font-weight:700; color:var(--mauve); margin-bottom:8px; font-size:14.5px; }
+.vcard .example{ font-size:13px; color:var(--ink-soft); border-top:1px dashed var(--paper2); padding-top:8px; }
+.vcard .example .ex-zh{ font-family:'Noto Serif SC',serif; color:var(--ink); display:block; margin-bottom:2px; }
+.vcard .example .ex-vi{ font-style:italic; display:block; }
+
+/* ===== Text passage ===== */
+.passage-box{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 24px; max-height:460px; overflow-y:auto; border:1px solid var(--paper2); }
+.passage-box::-webkit-scrollbar{ width:9px; }
+.passage-box::-webkit-scrollbar-thumb{ background:var(--gold); border-radius:10px; }
+.passage-box h3{ font-family:'Noto Serif SC',serif; color:var(--mauve); font-size:16px; margin:20px 0 8px; }
+.passage-box h3:first-child{ margin-top:0; }
+.passage-box p{ margin:0 0 12px; font-family:'Noto Serif SC',serif; font-size:16.5px; color:var(--ink); text-indent:2em; }
+
+/* ===== Recorder ===== */
+.recorder-bar{ display:flex; align-items:center; gap:10px; margin:2px 0 22px; padding:9px 13px; background:var(--paper); border-radius:10px; flex-wrap:wrap; border:1px solid var(--paper2); }
+.rec-btn{ border:none; cursor:pointer; background:var(--plum-deep); color:var(--white); font-weight:700; padding:7px 15px; border-radius:20px; font-size:13px; transition:background 0.15s, transform 0.15s; }
+.rec-btn:hover{ transform:translateY(-1px); }
+.rec-btn.recording{ background:var(--wrong); animation:recPulse 1.1s ease-in-out infinite; }
+@keyframes recPulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.55; } }
+.rec-status{ font-size:12.5px; color:var(--ink-soft); flex:1; min-width:120px; }
+.rec-audio{ height:32px; max-width:220px; }
+
+/* ===== Questions ===== */
+.qblock{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:14px; border:1px solid var(--paper2); transition:box-shadow 0.2s, border-color 0.2s; }
+.qblock .qtext{ font-weight:600; margin-bottom:10px; color:var(--ink); }
+.qblock .qtext .zhq{ font-family:'Noto Serif SC',serif; font-size:16.5px; }
+.qnum{ color:var(--gold-deep); font-weight:800; margin-right:6px; }
+.options{ display:grid; gap:8px; }
+.option{ display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:10px; background:var(--paper); border:1.5px solid var(--paper2); cursor:pointer; font-size:14.5px; transition:background 0.15s, border-color 0.15s; }
+.option:hover{ border-color:var(--gold); }
+.option input{ accent-color:var(--gold-deep); width:16px; height:16px; flex-shrink:0; }
+.option .otext .zh{ font-family:'Noto Serif SC',serif; }
+.option.chosen{ border-color:var(--gold); background:#f0e0c4; }
+.option.ans-correct{ background:#dcefdf; border-color:var(--ok); }
+.option.ans-wrong{ background:#f8dad5; border-color:var(--wrong); }
+.text-input{ width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--paper2); font-family:inherit; font-size:14.5px; background:var(--paper); }
+.text-input:focus{ outline:none; border-color:var(--gold); }
+.qblock.graded-correct{ border-color:var(--ok); box-shadow:0 0 0 2px rgba(53,122,74,0.25); }
+.qblock.graded-wrong{ border-color:var(--wrong); box-shadow:0 0 0 2px rgba(178,63,51,0.25); }
+.reveal{ margin-top:10px; font-size:13.5px; padding:9px 12px; border-radius:8px; background:#f2eaf1; color:var(--mauve); display:none; border-left:4px solid var(--ok); }
+.reveal.show{ display:block; }
+.reveal b{ color:var(--gold-deep); }
+
+/* ===== Score summary ===== */
+.score-panel{ display:none; background:linear-gradient(135deg,var(--plum-deep),var(--plum)); color:var(--white); border-radius:var(--radius); padding:24px 26px; box-shadow:var(--shadow); margin-top:20px; text-align:center; }
+.score-panel.show{ display:block; }
+.score-panel .big{ font-family:'Noto Serif SC',serif; font-size:44px; font-weight:900; color:#ecd3a8; }
+.score-panel .sub-scores{ display:flex; justify-content:center; gap:26px; margin:14px 0; flex-wrap:wrap; font-size:14px; }
+.score-panel .sub-scores div{ background:rgba(255,255,255,0.14); padding:8px 16px; border-radius:10px; }
+.score-panel .msg{ font-size:15px; margin-top:8px; color:#f0e2ec; }
+
+footer.credit{ text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:50px; }
+
+@media (max-width:640px){
+  .hero h1{ font-size:24px; }
+  .toolbar{ gap:10px; padding:8px 12px; }
+  .vocab-grid{ grid-template-columns:1fr; }
+  .passage-box{ padding:16px 14px; max-height:400px; }
+  .section-title h2{ font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">HSK 5 · 第31课</div>
+  <h1 class="zh">登门槛效应</h1>
+  <p class="sub">Phiếu ôn tập từ vựng &amp; bài khóa — Bài 31 · 29 từ vựng · Bài khóa · 30 câu bài tập</p>
+</div>
+
+<div class="toolbar">
+  <div class="timer-box"><span class="clock-icon">⏱</span><span id="timeDisplay">15:00</span></div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="answered-count" id="answeredCount">Đã trả lời: 0/30</div>
+  <button class="btn btn-submit" id="submitBtn">Nộp bài</button>
+  <button class="btn btn-reset" id="resetBtn">Làm lại</button>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== VOCAB ===================== -->
+  <div class="section" id="vocab-section">
+    <div class="section-title"><span class="num">01</span><h2>Từ vựng</h2><span class="zh-tag zh">生词</span></div>
+    <div class="divider"></div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- ===================== TEXT ===================== -->
+  <div class="section" id="text-section">
+    <div class="section-title"><span class="num">02</span><h2>Bài khóa</h2><span class="zh-tag zh">课文 · 登门槛效应</span></div>
+    <div class="divider"></div>
+    <div class="passage-box" id="passageBox">
+      <h3>① 编辑请假的故事</h3>
+      <p>一个朋友在报社当编辑。一天他去请假，他先问领导："您今天心情好吗？"领导说："怎么了？"朋友答："嗯，如果您心情好，我就说件事；心情不好就改天再说。"领导有了兴趣，假，就这样轻易地请好了。不得不说，这位朋友很会利用"登门槛效应"来处理问题。</p>
+
+      <h3>② 心理学实验</h3>
+      <p>心理学家曾做过"登门槛技术"的现场实验。他们派人到两个社区，人们在屋前立一块"小心驾驶"的圆形标志。在第一个社区，研究人员直接向人们提出要求，结果很多人表示拒绝，接受率仅为17%。在第二个社区，研究人员把同样的事情分成两个步骤：先向大家出示一份赞成安全驾驶的请愿书，请求他们在上面签字，几周后再提出立牌要求，这次接受者竟然达到了55%。</p>
+      <p>第一个步骤的签字是很容易的，几乎所有人都照做了，大家可能都没意识到，这个小小的"登门槛行为"对接下来的决定产生了重要影响。</p>
+
+      <h3>③ 日常生活中的运用</h3>
+      <p>日常生活中也是这样。当你想要求某人做某件较大的事情，又担心对方不愿意做时，可以先向他/她提出做一件同类型的、比较容易的事。比如你想与一个女孩谈恋爱，如果一开始就迫切地提出要跟她约会，女孩可能会犹豫，甚至表现得很冷淡；如果你说"饭总是要吃的吧，一起吃饭吧"，她答应了，那接下来是去看电影还是泡酒吧都无所谓了。你想让同事帮你值班或写报告什么的，直接说八成儿会被拒绝，把事情模糊化，"能不能帮个小忙"，"不会占用你很多时间"，台阶一铺，事情就容易多了……</p>
+      <p>你可能会说，这些小动作会让人觉得你很狡猾。但是不得不承认，有了这些小动作的帮助，别人的确更愿意接受你的请求。有时候，当你自认为了不起时，别人通常觉得你这人不过如此；可是当你放低身段时，会缩短与人的距离，别人并不会看不起你，反而会觉得你为人谦虚。实践证明，第二种人得到的总是比第一种人更多。</p>
+    </div>
+  </div>
+
+  <!-- ===================== VOCAB EXERCISES ===================== -->
+  <div class="section" id="ex-section">
+    <div class="section-title"><span class="num">03</span><h2>Bài tập từ vựng</h2><span class="zh-tag zh">生词练习 · 20 câu</span></div>
+    <div class="divider"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:18px 0 10px;">A. Trắc nghiệm nghĩa từ (câu 1–4)</h3>
+    <div id="mcq1-4"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">B. Nối nghĩa (câu 5–8)</h3>
+    <div id="mcq5-8"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">C. Điền từ vào chỗ trống (câu 9–12)</h3>
+    <div id="mcq9-12"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">D. Dịch Việt → Trung (câu 13–16)</h3>
+    <div id="mcq13-16"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">E. Dịch Trung → Việt (câu 17–20)</h3>
+    <div id="mcq17-20"></div>
+  </div>
+
+  <!-- ===================== READING COMPREHENSION ===================== -->
+  <div class="section" id="rc-section">
+    <div class="section-title"><span class="num">04</span><h2>Câu hỏi bài khóa</h2><span class="zh-tag zh">课文理解 · 10 câu</span></div>
+    <div class="divider"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:18px 0 10px;">A. 选择题（第1–3题）</h3>
+    <div id="rc1-3"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">B. 对错题（第4–6题）</h3>
+    <div id="rc4-6"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">C. 简答题（第7–9题）</h3>
+    <div id="rc7-9"></div>
+
+    <h3 class="zh-tag" style="font-size:15px;color:var(--mauve);font-weight:700;margin:22px 0 10px;">D. 综合题（第10题）</h3>
+    <div id="rc10"></div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div class="big" id="scoreBig">0/30</div>
+    <div class="sub-scores">
+      <div>Từ vựng: <span id="scoreVocab">0/20</span></div>
+      <div>Đọc hiểu: <span id="scoreRC">0/10</span></div>
+    </div>
+    <div class="msg" id="scoreMsg"></div>
+  </div>
+
+  <footer class="credit">登门槛效应 · HSK5 第31课 — Phiếu ôn tập tự chấm điểm</footer>
+</div>
+
+<script>
+/* ============ DATA: VOCAB ============ */
+const vocab = [
+ ["门槛","ménkǎn","ngưỡng cửa (nghĩa bóng: bàn đạp)","这位朋友很会利用\"登门槛效应\"来处理问题。","Người bạn này rất giỏi vận dụng \"hiệu ứng ngưỡng cửa\" để xử lý vấn đề."],
+ ["报社","bàoshè","tòa soạn báo","一个朋友在报社当编辑。","Một người bạn làm biên tập viên ở tòa soạn báo."],
+ ["编辑","biānjí","biên tập viên","一个朋友在报社当编辑。","Một người bạn làm biên tập viên ở tòa soạn báo."],
+ ["嗯","ń","ừm (từ đệm)","嗯，如果您心情好，我就说件事。","Ừm, nếu tâm trạng anh tốt thì tôi sẽ nói một việc."],
+ ["轻易","qīngyì","dễ dàng, tùy tiện","假就这样轻易地请好了。","Vậy là xin nghỉ phép được một cách dễ dàng."],
+ ["处理","chǔlǐ","xử lý","他很会利用效应来处理问题。","Anh ấy rất giỏi vận dụng hiệu ứng để xử lý vấn đề."],
+ ["社区","shèqū","khu dân cư, cộng đồng","他们派人到两个社区。","Họ cử người đến hai khu dân cư."],
+ ["劝","quàn","khuyên","朋友劝他不要这样做。","Bạn bè khuyên anh ấy đừng làm như vậy."],
+ ["圆","yuán","tròn","立一块圆形标志。","Dựng một tấm biển hình tròn."],
+ ["标志","biāozhì","biển báo, dấu hiệu","立一块\"小心驾驶\"的圆形标志。","Dựng một tấm biển tròn \"lái xe cẩn thận\"."],
+ ["出示","chūshì","xuất trình, đưa ra","先向大家出示一份请愿书。","Trước tiên đưa cho mọi người xem một bản kiến nghị."],
+ ["赞成","zànchéng","tán thành","出示一份赞成安全驾驶的请愿书。","Đưa ra một bản kiến nghị tán thành việc lái xe an toàn."],
+ ["请愿书","qǐngyuànshū","đơn kiến nghị","出示一份赞成安全驾驶的请愿书。","Đưa ra một bản kiến nghị tán thành việc lái xe an toàn."],
+ ["恋爱","liàn'ài","yêu đương","你想与一个女孩谈恋爱。","Bạn muốn yêu đương với một cô gái."],
+ ["迫切","pòqiè","cấp bách, khẩn thiết","如果一开始就迫切地提出要跟她约会。","Nếu ngay từ đầu đã vội vàng đề nghị hẹn hò với cô ấy."],
+ ["犹豫","yóuyù","do dự","女孩可能会犹豫。","Cô gái có thể sẽ do dự."],
+ ["冷淡","lěngdàn","lạnh nhạt","甚至表现得很冷淡。","Thậm chí tỏ ra rất lạnh nhạt."],
+ ["无所谓","wúsuǒwèi","không sao cả, không quan trọng","接下来是去看电影还是泡酒吧都无所谓了。","Sau đó đi xem phim hay đi bar cũng không quan trọng nữa."],
+ ["值班","zhíbān","trực ban","你想让同事帮你值班。","Bạn muốn nhờ đồng nghiệp trực ban giúp mình."],
+ ["报告","bàogào","báo cáo","或者写报告什么的。","Hoặc là viết báo cáo gì đó."],
+ ["八成儿","bāchéngr","phần lớn, chắc là (khẩu ngữ)","直接说八成儿会被拒绝。","Nói thẳng thì chắc là sẽ bị từ chối."],
+ ["模糊","móhu","mơ hồ, không rõ ràng","把事情模糊化。","Làm cho sự việc trở nên mơ hồ."],
+ ["狡猾","jiǎohuá","giảo hoạt, xảo quyệt","这些小动作会让人觉得你很狡猾。","Những hành động nhỏ này sẽ khiến người khác cảm thấy bạn rất xảo quyệt."],
+ ["了不起","liǎobuqǐ","giỏi giang, ghê gớm","当你自认为了不起时。","Khi bạn tự cho mình là ghê gớm."],
+ ["身段","shēnduàn","dáng vẻ, tư thế (nghĩa bóng: hạ mình)","当你放低身段时。","Khi bạn hạ thấp tư thế của mình xuống."],
+ ["缩短","suōduǎn","rút ngắn","会缩短与人的距离。","Sẽ rút ngắn khoảng cách với người khác."],
+ ["看不起","kànbuqǐ","coi thường","别人并不会看不起你。","Người khác sẽ không coi thường bạn."],
+ ["谦虚","qiānxū","khiêm tốn","反而会觉得你为人谦虚。","Ngược lại sẽ cảm thấy bạn là người khiêm tốn."],
+ ["实践","shíjiàn","thực tiễn, thực hành","实践证明，第二种人得到的总是比第一种人更多。","Thực tiễn chứng minh, loại người thứ hai luôn nhận được nhiều hơn loại người thứ nhất."]
+];
+
+const vocabGrid = document.getElementById('vocabGrid');
+vocab.forEach(v=>{
+  const card = document.createElement('div');
+  card.className='vcard';
+  card.innerHTML = `
+    <div class="head"><span class="hanzi zh">${v[0]}</span><span class="pinyin">${v[1]}</span></div>
+    <div class="meaning">${v[2]}</div>
+    <div class="example"><span class="ex-zh zh">${v[3]}</span><span class="ex-vi">${v[4]}</span></div>`;
+  vocabGrid.appendChild(card);
+});
+
+/* ============ RECORDER (luyện khẩu ngữ) ============ */
+function buildRecorder(){
+  const wrap = document.createElement('div');
+  wrap.className='recorder-bar';
+  wrap.innerHTML = `
+    <button class="rec-btn" type="button">🎙️ Ghi âm đọc lại</button>
+    <span class="rec-status">Nhấn để ghi âm đoạn này.</span>
+    <audio class="rec-audio" controls style="display:none;"></audio>`;
+  const btn = wrap.querySelector('.rec-btn');
+  const status = wrap.querySelector('.rec-status');
+  const audioEl = wrap.querySelector('.rec-audio');
+  let mediaRecorder, chunks=[], stream, recording=false;
+  btn.addEventListener('click', async ()=>{
+    if(!recording){
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        status.textContent = 'Trình duyệt không hỗ trợ ghi âm.'; return;
+      }
+      try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+      catch(e){ status.textContent = 'Không thể truy cập micro (hãy cấp quyền hoặc mở file qua máy chủ/https).'; return; }
+      chunks=[];
+      try{ mediaRecorder = new MediaRecorder(stream); }
+      catch(e){ status.textContent = 'Trình duyệt không hỗ trợ MediaRecorder.'; stream.getTracks().forEach(t=>t.stop()); return; }
+      mediaRecorder.ondataavailable = e=>{ if(e.data.size>0) chunks.push(e.data); };
+      mediaRecorder.onstop = ()=>{
+        const blob = new Blob(chunks, {type:'audio/webm'});
+        audioEl.src = URL.createObjectURL(blob);
+        audioEl.style.display='inline-block';
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRecorder.start();
+      recording=true;
+      btn.textContent='⏹ Dừng ghi âm'; btn.classList.add('recording');
+      status.textContent='Đang ghi âm... hãy đọc to đoạn này.';
+    }else{
+      mediaRecorder.stop(); recording=false;
+      btn.textContent='🎙️ Ghi âm lại'; btn.classList.remove('recording');
+      status.textContent='Đã ghi xong — nhấn ▶ để nghe lại.';
+    }
+  });
+  return wrap;
+}
+(function insertRecorders(){
+  const box = document.getElementById('passageBox');
+  const heads = [...box.querySelectorAll('h3')];
+  heads.forEach((h,i)=>{
+    const nextHead = heads[i+1];
+    let anchor = h;
+    let cursor = h.nextElementSibling;
+    while(cursor && cursor !== nextHead){ anchor = cursor; cursor = cursor.nextElementSibling; }
+    anchor.insertAdjacentElement('afterend', buildRecorder());
+  });
+})();
+
+/* ============ DATA: VOCAB EXERCISES (Q1-Q20) ============ */
+const vocabQ = [
+ {q:'"轻易" nghĩa là gì?', opts:['Khó khăn','Dễ dàng, tùy tiện','Nghiêm túc','Chậm chạp'], ans:1},
+ {q:'"犹豫" nghĩa là gì?', opts:['Quyết đoán','Do dự','Vui vẻ','Tức giận'], ans:1},
+ {q:'"谦虚" nghĩa là gì?', opts:['Kiêu ngạo','Khiêm tốn','Giả dối','Lười biếng'], ans:1},
+ {q:'"狡猾" nghĩa là gì?', opts:['Thật thà','Giảo hoạt, xảo quyệt','Chăm chỉ','Rộng lượng'], ans:1},
+ {q:'"冷淡" tương ứng với nghĩa nào?', opts:['Nhiệt tình','Lạnh nhạt','Vui vẻ','Thân thiết'], ans:1},
+ {q:'"迫切" tương ứng với nghĩa nào?', opts:['Chậm rãi','Cấp bách, khẩn thiết','Bình tĩnh','Thờ ơ'], ans:1},
+ {q:'"看不起" tương ứng với nghĩa nào?', opts:['Coi trọng','Coi thường','Yêu mến','Tin tưởng'], ans:1},
+ {q:'"缩短" tương ứng với nghĩa nào?', opts:['Kéo dài','Rút ngắn','Giữ nguyên','Mở rộng'], ans:1},
+ {q:'一个朋友在___当编辑。', opts:['报社','社区','请愿书','身段'], ans:0, zh:true},
+ {q:'研究人员先向大家出示一份___安全驾驶的请愿书。', opts:['赞成','反对','犹豫','冷淡'], ans:0, zh:true},
+ {q:'如果一开始就___地提出要跟她约会，女孩可能会犹豫。', opts:['迫切','谦虚','模糊','轻易'], ans:0, zh:true},
+ {q:'当你放低___时，会缩短与人的距离。', opts:['身段','标志','门槛','请愿书'], ans:0, zh:true},
+ {q:'"Trong khu dân cư thứ hai, tỷ lệ chấp nhận đạt tới 55%."', opts:['在第二个社区，接受率达到了55%。','在第一个社区，接受率达到了55%。','在第二个社区，接受率只有17%。','没有人接受这个要求。'], ans:0, zhOpt:true},
+ {q:'"Nếu bạn tự cho mình là ghê gớm, người khác thường thấy bạn chẳng qua chỉ có vậy."', opts:['当你自认为了不起时，别人通常觉得你这人不过如此。','当你很谦虚时，别人都很讨厌你。','当你放低身段时，别人会看不起你。','当你自认为了不起时，别人会更尊重你。'], ans:0, zhOpt:true},
+ {q:'"Bạn muốn nhờ đồng nghiệp giúp bạn trực ban."', opts:['你想让同事帮你值班。','你想让同事帮你写作业。','你不想让同事帮你值班。','同事想让你帮他值班。'], ans:0, zhOpt:true},
+ {q:'"Thực tiễn chứng minh, loại người thứ hai luôn nhận được nhiều hơn."', opts:['实践证明，第二种人得到的总是比第一种人更多。','实践证明，第一种人得到的总是比第二种人更多。','实践证明，两种人得到的一样多。','实践没有证明任何事情。'], ans:0, zhOpt:true},
+ {q:'"这位朋友很会利用\'登门槛效应\'来处理问题。"', opts:['Người bạn này rất giỏi vận dụng "hiệu ứng chân trong cửa" để xử lý vấn đề.','Người bạn này không biết cách xử lý vấn đề.','Người bạn này ghét hiệu ứng tâm lý học.','Người bạn này chưa từng nghe về hiệu ứng này.'], ans:0, zh:true},
+ {q:'"把事情模糊化，事情就容易多了。"', opts:['Làm cho sự việc trở nên mơ hồ, sự việc sẽ dễ dàng hơn nhiều.','Làm rõ sự việc thì mọi thứ sẽ khó khăn hơn.','Sự việc dù rõ ràng hay mơ hồ đều không quan trọng.','Không nên làm mơ hồ sự việc.'], ans:0, zh:true},
+ {q:'"别人并不会看不起你，反而会觉得你为人谦虚。"', opts:['Người khác sẽ không coi thường bạn, ngược lại sẽ cảm thấy bạn là người khiêm tốn.','Người khác sẽ coi thường bạn vì bạn khiêm tốn.','Không ai quan tâm đến việc bạn khiêm tốn hay không.','Người khiêm tốn thường bị người khác ghét bỏ.'], ans:0, zh:true},
+ {q:'"有了这些小动作的帮助，别人的确更愿意接受你的请求。"', opts:['Nhờ có sự giúp đỡ của những hành động nhỏ này, người khác quả thực sẵn lòng chấp nhận yêu cầu của bạn hơn.','Những hành động nhỏ này không có tác dụng gì.','Người khác sẽ từ chối yêu cầu của bạn nhiều hơn.','Những hành động nhỏ khiến người khác khó chịu.'], ans:0, zh:true}
+];
+
+/* ============ DATA: READING COMPREHENSION (chữ Hán) ============ */
+const rcMCQ = [
+ {q:'在第一个社区，直接提出要求后，接受率是多少？', opts:['17%','55%','70%','90%'], ans:0, zh:true, zhOpt:true},
+ {q:'那位朋友是怎么向领导请假成功的？', opts:['直接说要请假','先问领导心情好不好，再决定说不说','写了一封长信','让同事帮忙请假'], ans:1, zh:true, zhOpt:true},
+ {q:'根据文章，如果一开始就迫切地要求女孩约会，会有什么结果？', opts:['女孩会很高兴','女孩可能会犹豫，甚至冷淡','女孩会立刻答应','什么都不会发生'], ans:1, zh:true, zhOpt:true}
+];
+const rcTF = [
+ {q:'在第二个社区，研究人员把要求分成了两个步骤来提出。', ans:0},
+ {q:'当你放低身段时，别人会更看不起你。', ans:1},
+ {q:'实践证明，懂得利用"登门槛效应"的人得到的总是比直接提要求的人更多。', ans:0}
+];
+const rcShort = [
+ {q:'心理学家在两个社区做了什么实验？（请用越南语简单说明）', kw:['bien bao','lai xe can than','hai buoc','bang chung'], hint:'Yêu cầu người dân đặt biển "lái xe cẩn thận" trước nhà, thử nghiệm theo cách trực tiếp và theo hai bước.', zh:true},
+ {q:'如果你想让同事帮你值班或写报告，比较好的说法是什么？（请用越南语回答）', kw:['giup mot chut','khong mat nhieu thoi gian','mo ho'], hint:'Nói mơ hồ đi, kiểu "giúp mình một chút được không", "sẽ không mất nhiều thời gian đâu" thay vì yêu cầu trực tiếp.', zh:true},
+ {q:'为什么懂得"登门槛效应"的人更容易让别人接受请求？（请用越南语简单回答）', kw:['buoc nho','de chap nhan','chia nho'], hint:'Vì họ chia nhỏ yêu cầu thành từng bước dễ trước, khiến đối phương dễ chấp nhận hơn là yêu cầu lớn ngay từ đầu.', zh:true}
+];
+
+function buildMCQ(container, list, prefix, startIndex){
+  list.forEach((item,i)=>{
+    const idx = startIndex+i;
+    const div = document.createElement('div');
+    div.className='qblock';
+    div.dataset.name = prefix+idx;
+    const qClass = item.zh ? 'qtext zhq' : 'qtext';
+    div.innerHTML = `<div class="${qClass}"><span class="qnum">Câu ${idx+1}.</span>${item.q}</div>
+      <div class="options"></div>`;
+    const optsWrap = div.querySelector('.options');
+    item.opts.forEach((o,oi)=>{
+      const lab = document.createElement('label');
+      lab.className='option';
+      const optClass = (item.zhOpt) ? 'otext zh' : 'otext';
+      lab.innerHTML = `<input type="radio" name="${prefix}${idx}" value="${oi}"><span class="${optClass}">${String.fromCharCode(65+oi)}. ${o}</span>`;
+      optsWrap.appendChild(lab);
+      lab.querySelector('input').addEventListener('change', ()=>{
+        optsWrap.querySelectorAll('.option').forEach(o=>o.classList.remove('chosen'));
+        lab.classList.add('chosen');
+        updateAnsweredCount();
+      });
+    });
+    div.innerHTML += `<div class="reveal"></div>`;
+    container.appendChild(div);
+  });
+}
+
+buildMCQ(document.getElementById('mcq1-4'), vocabQ.slice(0,4), 'q', 0);
+buildMCQ(document.getElementById('mcq5-8'), vocabQ.slice(4,8), 'q', 4);
+buildMCQ(document.getElementById('mcq9-12'), vocabQ.slice(8,12), 'q', 8);
+buildMCQ(document.getElementById('mcq13-16'), vocabQ.slice(12,16), 'q', 12);
+buildMCQ(document.getElementById('mcq17-20'), vocabQ.slice(16,20), 'q', 16);
+
+buildMCQ(document.getElementById('rc1-3'), rcMCQ, 'r', 0);
+buildMCQ(document.getElementById('rc4-6'), rcTF.map(t=>({q:t.q, opts:['对','错'], ans:t.ans, zh:true, zhOpt:true})), 'r', 3);
+
+/* short-answer builder */
+function buildShort(container, list, prefix, startIndex){
+  list.forEach((item,i)=>{
+    const idx = startIndex+i;
+    const div = document.createElement('div');
+    div.className='qblock';
+    div.dataset.name = prefix+idx;
+    const qClass = item.zh ? 'qtext zhq' : 'qtext';
+    div.innerHTML = `<div class="${qClass}"><span class="qnum">Câu ${idx+1}.</span>${item.q}</div>
+      <input type="text" class="text-input" id="${prefix}${idx}" placeholder="Nhập câu trả lời...">
+      <div class="reveal"></div>`;
+    container.appendChild(div);
+    div.querySelector('input').addEventListener('input', updateAnsweredCount);
+  });
+}
+buildShort(document.getElementById('rc7-9'), rcShort, 'r', 6);
+buildShort(document.getElementById('rc10'), [{q:'读完这篇文章后，请用越南语（2-3句话）谈谈你对"登门槛效应"在日常生活或工作中应用的看法。', zh:true}], 'r', 9);
+
+/* ============ NORMALIZE (for lenient VN matching) ============ */
+function normalizeVN(str){
+  return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9\s]/g,'');
+}
+
+/* ============ ANSWERED COUNTER ============ */
+function updateAnsweredCount(){
+  let count=0;
+  document.querySelectorAll('.qblock').forEach(b=>{
+    const name=b.dataset.name;
+    const radios=document.querySelectorAll(`input[name="${name}"]`);
+    if(radios.length){ if([...radios].some(r=>r.checked)) count++; }
+    else{ const inp=b.querySelector('.text-input'); if(inp && inp.value.trim().length>0) count++; }
+  });
+  document.getElementById('answeredCount').textContent = `Đã trả lời: ${count}/30`;
+}
+updateAnsweredCount();
+
+/* ============ TIMER ============ */
+let timeLeft = 15*60;
+const timeDisplay=document.getElementById('timeDisplay');
+const progressFill=document.getElementById('progressFill');
+let timerInterval=null;
+let submitted=false;
+
+function renderTime(){
+  const m=Math.floor(timeLeft/60), s=timeLeft%60;
+  timeDisplay.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const pct = (timeLeft/(15*60))*100;
+  progressFill.style.width = pct+'%';
+  if(timeLeft<=60){ progressFill.style.background='linear-gradient(90deg,#b23f33,#7c2a20)'; }
+  else if(timeLeft<=180){ progressFill.style.background='linear-gradient(90deg,var(--gold),#b23f33)'; }
+}
+function startTimer(){
+  renderTime();
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    renderTime();
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      if(!submitted) gradeQuiz(true);
+    }
+  },1000);
+}
+startTimer();
+
+/* ============ GRADING ============ */
+function gradeMCQBlock(dataList, prefix, startIndex){
+  let correctCount=0;
+  dataList.forEach((item,i)=>{
+    const idx=startIndex+i;
+    const name=prefix+idx;
+    const block=document.querySelector(`.qblock[data-name="${name}"]`);
+    const radios=[...document.querySelectorAll(`input[name="${name}"]`)];
+    const chosen=radios.find(r=>r.checked);
+    const correctVal = item.ans;
+    const isCorrect = chosen && parseInt(chosen.value)===correctVal;
+    radios.forEach(r=>{
+      r.disabled=true;
+      const lab=r.closest('.option');
+      if(parseInt(r.value)===correctVal) lab.classList.add('ans-correct');
+      if(r===chosen && !isCorrect) lab.classList.add('ans-wrong');
+    });
+    block.classList.add(isCorrect?'graded-correct':'graded-wrong');
+    const reveal=block.querySelector('.reveal');
+    reveal.classList.add('show');
+    reveal.innerHTML = isCorrect ? '✅ Chính xác!' : `❌ Chưa đúng. Đáp án đúng: <b>${item.opts[correctVal]}</b>`;
+    if(isCorrect) correctCount++;
+  });
+  return correctCount;
+}
+
+function gradeShortBlock(list, prefix, startIndex, isSynthesis){
+  let correctCount=0;
+  list.forEach((item,i)=>{
+    const idx=startIndex+i;
+    const name=prefix+idx;
+    const block=document.querySelector(`.qblock[data-name="${name}"]`);
+    const inp=block.querySelector('.text-input');
+    inp.disabled=true;
+    const val=inp.value.trim();
+    let ok;
+    if(isSynthesis){ ok = val.length>=15; }
+    else{ const norm=normalizeVN(val); ok = item.kw.some(k=>norm.includes(normalizeVN(k))); }
+    block.classList.add(ok?'graded-correct':'graded-wrong');
+    inp.style.borderColor = ok? 'var(--ok)':'var(--wrong)';
+    const reveal=block.querySelector('.reveal');
+    reveal.classList.add('show');
+    reveal.innerHTML = ok
+      ? '✅ Câu trả lời hợp lý!'
+      : `❌ Chưa đủ ý. Gợi ý đáp án: <b>${item.hint || 'Hãy trả lời với ý đầy đủ hơn, dựa vào nội dung bài khóa.'}</b>`;
+    if(ok) correctCount++;
+  });
+  return correctCount;
+}
+
+document.getElementById('submitBtn').addEventListener('click', ()=>gradeQuiz(false));
+
+function gradeQuiz(auto){
+  if(submitted) return;
+  submitted=true;
+  clearInterval(timerInterval);
+  document.getElementById('submitBtn').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+
+  let vocabScore=0;
+  vocabScore += gradeMCQBlock(vocabQ.slice(0,4), 'q', 0);
+  vocabScore += gradeMCQBlock(vocabQ.slice(4,8), 'q', 4);
+  vocabScore += gradeMCQBlock(vocabQ.slice(8,12), 'q', 8);
+  vocabScore += gradeMCQBlock(vocabQ.slice(12,16), 'q', 12);
+  vocabScore += gradeMCQBlock(vocabQ.slice(16,20), 'q', 16);
+
+  let rcScore=0;
+  rcScore += gradeMCQBlock(rcMCQ, 'r', 0);
+  rcScore += gradeMCQBlock(rcTF.map(t=>({q:t.q,opts:['对','错'],ans:t.ans})), 'r', 3);
+  rcScore += gradeShortBlock(rcShort, 'r', 6, false);
+  rcScore += gradeShortBlock([{q:''}], 'r', 9, true);
+
+  const total = vocabScore+rcScore;
+  document.getElementById('scoreVocab').textContent = `${vocabScore}/20`;
+  document.getElementById('scoreRC').textContent = `${rcScore}/10`;
+  document.getElementById('scoreBig').textContent = `${total}/30`;
+  let msg;
+  if(auto) msg = '⏰ Hết giờ! Bài đã được tự động nộp. ';
+  else msg = '';
+  if(total>=27) msg += 'Xuất sắc! Bạn nắm rất vững bài 31. 🌟';
+  else if(total>=21) msg += 'Khá tốt! Chỉ cần ôn thêm một vài từ nữa. 👍';
+  else if(total>=15) msg += 'Ổn, nhưng nên ôn lại phần từ vựng và bài khóa. 📖';
+  else msg += 'Cần cố gắng hơn — hãy đọc lại bài khóa và học thêm từ vựng nhé! 💪';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scorePanel').classList.add('show');
+  document.getElementById('scorePanel').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ============ RESET ============ */
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  location.reload();
+});
+</script>
+</body>
+</html>
